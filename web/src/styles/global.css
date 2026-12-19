@@ -973,13 +973,273 @@ p {
 }
 
 .cheat-section--terms .inline-term-list {
-  gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px 14px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
 }
 
 .cheat-section--terms .inline-term-list li {
-  min-width: auto;
-  padding: 4px 7px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
   background: var(--surface);
+}
+
+.cheat-section--terms .inline-term-list code {
+  flex: 0 0 auto;
+  color: var(--accent-strong);
+  font-size: 0.83rem;
+  font-weight: 700;
+}
+
+.cheat-section--terms .inline-term-list span {
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.cheat-header__related {
+  margin-top: 18px;
+  font-size: 0.94rem;
+}
+
+.cheat-fragment-note {
+  max-width: 900px;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.84rem !important;
+  font-style: italic;
+}
+
+.cheat-toolbar {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) minmax(190px, 260px) auto;
+  align-items: end;
+  gap: 14px;
+  margin: -12px 0 28px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.cheat-toolbar__field {
+  display: grid;
+  gap: 6px;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.cheat-toolbar__field input,
+.cheat-toolbar__field select {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+
+.cheat-toolbar__field input:focus-visible,
+.cheat-toolbar__field select:focus-visible,
+.cheat-toolbar__print:focus-visible {
+  outline: 3px solid var(--accent-soft);
+  outline-offset: 2px;
+  border-color: var(--accent);
+}
+
+.cheat-toolbar__print {
+  min-height: 42px;
+  padding: 9px 13px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: var(--accent);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.cheat-toolbar__print:hover {
+  background: var(--accent-strong);
+}
+
+.cheat-section[hidden],
+.cheat-toc a[hidden],
+.cheat-no-results[hidden] {
+  display: none !important;
+}
+
+.cheat-no-results {
+  margin: 0 0 28px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.96rem;
+}
+
+.cheat-download-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 10px !important;
+}
+
+.cheat-download-links a {
+  font-weight: 650;
+}
+
+.cheat-tip {
+  margin-top: 11px;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.cheat-tip strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--accent);
+  font-size: 0.83rem;
+}
+
+.cheat-tip p {
+  margin: 0;
+  font-size: 0.86rem;
+}
+
+.clean-code-page {
+  padding-top: 58px;
+}
+
+.clean-code-header {
+  max-width: 800px;
+  margin-bottom: 40px;
+}
+
+.clean-code-header h1 {
+  margin-bottom: 14px;
+  font-size: clamp(2.4rem, 5vw, 3.7rem);
+  line-height: 1.04;
+}
+
+.clean-code-kicker {
+  margin-bottom: 12px;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+}
+
+.clean-code-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.clean-code-actions button {
+  padding: 8px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.clean-code-section {
+  padding: 24px 0 28px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 24px;
+}
+
+.clean-code-section h2 {
+  margin: 0 0 10px;
+  font-size: 1.55rem;
+}
+
+.clean-code-section > p {
+  max-width: 800px;
+  margin-bottom: 16px;
+  font-size: 1rem;
+}
+
+.clean-code-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  align-items: start;
+  margin-top: 16px;
+}
+
+.clean-code-comparison h3 {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.clean-code-usage {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+}
+
+.clean-code-usage h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+
+.clean-code-usage > p {
+  margin: 0 0 10px;
+  font-size: 0.93rem;
+}
+
+.clean-code-note,
+.clean-code-footnote {
+  margin-top: 16px;
+  font-size: 0.91rem !important;
+}
+
+.clean-code-footnote {
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 900px) {
+  .cheat-toolbar {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .cheat-toolbar__print {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 600px) {
+  .cheat-toolbar,
+  .clean-code-comparison {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cheat-toolbar__print {
+    grid-column: auto;
+  }
+
+  .clean-code-page {
+    padding-top: 34px;
+  }
 }
 
 .lecture-list,
@@ -3091,5 +3351,2165 @@ html {
     min-height: 0 !important;
     padding: 28pt 32pt !important;
     break-after: page;
+  }
+}
+
+
+@page {
+  size: A4;
+  margin: 10mm 11mm 11mm;
+}
+
+@media print {
+  .cheat-toolbar,
+  .cheat-header__related,
+  .clean-code-actions,
+  .clean-code-kicker,
+  .copy-code__copy {
+    display: none !important;
+  }
+
+  .cheat-header h1 {
+    margin-bottom: 4pt !important;
+    font-size: 22pt !important;
+  }
+
+  .cheat-header > p {
+    margin-bottom: 4pt !important;
+    font-size: 9pt !important;
+    line-height: 1.25 !important;
+  }
+
+  .cheat-fragment-note {
+    margin-top: 2pt !important;
+    font-size: 8pt !important;
+  }
+
+  .cheat-section[hidden] {
+    display: block !important;
+  }
+
+  .cheat-layout {
+    display: block !important;
+  }
+
+  .cheat-grid {
+    display: block !important;
+  }
+
+  .cheat-section {
+    break-inside: avoid-page;
+    margin-top: 5pt !important;
+    padding-top: 0 !important;
+  }
+
+  .cheat-section h2 {
+    margin-bottom: 2pt !important;
+    font-size: 12.5pt !important;
+    line-height: 1.15 !important;
+  }
+
+  .cheat-section > p {
+    margin-bottom: 4pt !important;
+    font-size: 8.7pt !important;
+    line-height: 1.25 !important;
+  }
+
+  .cheat-tip {
+    margin-top: 3pt !important;
+    padding: 4pt 6pt !important;
+    border-color: #bbbbbb;
+    font-size: 8pt !important;
+    line-height: 1.25 !important;
+  }
+
+  .cheat-tip p {
+    margin: 1pt 0 0 !important;
+    font-size: 8pt !important;
+    line-height: 1.25 !important;
+  }
+
+  .cheat-section--terms .inline-term-list {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 2pt 7pt !important;
+    margin: 3pt 0 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+  }
+
+  .cheat-section--terms .inline-term-list li {
+    display: flex !important;
+    align-items: baseline !important;
+    gap: 5pt !important;
+    margin: 0 !important;
+    padding: 2pt 4pt !important;
+    border-bottom: 0.5pt solid #cccccc !important;
+    background: #ffffff !important;
+    break-inside: avoid-page;
+  }
+
+  .cheat-section--terms .inline-term-list code {
+    flex: 0 0 auto !important;
+    color: #000000 !important;
+    font-size: 7.8pt !important;
+    font-weight: bold !important;
+  }
+
+  .cheat-section--terms .inline-term-list span {
+    color: #222222 !important;
+    font-size: 7.4pt !important;
+    line-height: 1.2 !important;
+  }
+
+  .clean-code-section {
+    /* Let shorter sections flow naturally instead of pushing the final rule
+       onto an almost-empty extra page. Keep individual code examples intact. */
+    break-inside: auto;
+    margin-top: 4pt !important;
+    padding: 4pt 0 0 !important;
+  }
+
+  .clean-code-section h2 {
+    margin: 0 0 3pt !important;
+    font-size: 11.5pt !important;
+    line-height: 1.15 !important;
+    break-after: avoid-page;
+  }
+
+  .clean-code-section > p,
+  .clean-code-usage > p {
+    margin-bottom: 3pt !important;
+    font-size: 8.2pt !important;
+    line-height: 1.2 !important;
+  }
+
+  .clean-code-comparison {
+    display: block !important;
+    margin-top: 3pt !important;
+  }
+
+  .clean-code-comparison > div {
+    margin-bottom: 3pt;
+    break-inside: avoid-page;
+  }
+
+  .clean-code-section .copy-code pre {
+    padding: 3pt 4pt !important;
+    font-size: 6.8pt !important;
+    line-height: 1.12 !important;
+  }
+
+  .clean-code-section .copy-code {
+    margin-top: 2pt !important;
+  }
+
+  .clean-code-usage {
+    margin-top: 7pt !important;
+    padding: 6pt 8pt !important;
+    background: #ffffff !important;
+    break-inside: avoid-page;
+  }
+
+  .clean-code-usage h3,
+  .clean-code-comparison h3 {
+    margin-bottom: 3pt !important;
+    font-size: 9.5pt !important;
+  }
+
+  .clean-code-note,
+  .clean-code-footnote {
+    margin-top: 5pt !important;
+    font-size: 8.5pt !important;
+  }
+
+  .copy-code {
+    break-inside: avoid-page;
+    border: 1px solid #cccccc !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .copy-code pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    padding: 5pt !important;
+    border: 0 !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 7.8pt !important;
+    line-height: 1.18 !important;
+  }
+
+  .copy-code code,
+  .copy-code .code-line {
+    min-width: 0 !important;
+    padding-left: 0 !important;
+    white-space: pre-wrap !important;
+    color: #111111 !important;
+  }
+
+  .clean-code-page {
+    padding-top: 0 !important;
+  }
+}
+
+/* Supplementary OOP learning page */
+.oop-page {
+  max-width: 900px;
+  padding-top: 52px;
+}
+
+.oop-header {
+  max-width: 850px;
+  margin-bottom: 32px;
+}
+
+.oop-header h1 {
+  max-width: 820px;
+  margin-bottom: 14px;
+  font-size: clamp(2.25rem, 5vw, 3.55rem);
+  line-height: 1.05;
+}
+
+.oop-lead {
+  max-width: 800px;
+  font-size: 1.08rem;
+}
+
+.oop-actions {
+  gap: 12px 18px;
+}
+
+.oop-actions .oop-download {
+  font-weight: 650;
+}
+
+.oop-callout {
+  margin: 0 0 28px;
+  padding: 18px 22px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  background: var(--surface);
+}
+
+.oop-callout h2 {
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+}
+
+.oop-callout ul {
+  margin: 0;
+  padding-left: 22px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.oop-toc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 0 0 24px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+
+.oop-toc strong {
+  color: var(--ink);
+}
+
+.oop-section {
+  padding: 24px 0 28px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 24px;
+}
+
+.oop-section > h2 {
+  margin: 0 0 12px;
+  font-size: 1.55rem;
+}
+
+.oop-section > p {
+  max-width: 850px;
+  font-size: 1rem;
+}
+
+.oop-concept-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.oop-concept-card {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.oop-concept-card h3 {
+  margin-bottom: 6px;
+}
+
+.oop-concept-card p {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.oop-output {
+  margin: 10px 0 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.oop-output strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.82rem;
+  color: var(--accent);
+}
+
+.oop-output pre {
+  margin: 0;
+  overflow-x: auto;
+  color: var(--ink);
+  font: 0.85rem/1.5 Consolas, "Courier New", monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.oop-note {
+  margin-top: 10px;
+  padding-left: 12px;
+  border-left: 3px solid var(--line);
+  font-size: 0.92rem !important;
+}
+
+.oop-comparison-table-wrap {
+  overflow-x: auto;
+  margin-top: 16px;
+}
+
+.oop-comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.oop-comparison-table th,
+.oop-comparison-table td {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.oop-comparison-table th {
+  background: var(--surface-strong);
+  color: var(--ink);
+}
+
+.oop-mistake {
+  margin: 18px 0;
+  padding: 16px 0 4px;
+  border-top: 1px solid var(--line);
+}
+
+.oop-mistake h3 {
+  margin: 0 0 10px;
+}
+
+.oop-mistake > p {
+  font-size: 0.95rem;
+}
+
+.oop-task-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.oop-task-card > p {
+  font-size: 1rem;
+}
+
+.oop-solution,
+.oop-self-check details {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.oop-solution summary,
+.oop-self-check summary {
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.oop-solution[open] summary,
+.oop-self-check details[open] summary {
+  margin-bottom: 12px;
+}
+
+.oop-self-check details p {
+  margin-bottom: 0;
+  font-size: 0.95rem;
+}
+
+.oop-footer-note {
+  margin-top: 12px;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.oop-footer-note p {
+  font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+  .oop-page {
+    padding-top: 34px;
+  }
+
+  .oop-concept-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .oop-toc {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .oop-task-card {
+    padding: 14px;
+  }
+}
+
+@media print {
+  .oop-page {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .oop-actions,
+  .oop-toc,
+  .copy-code__copy {
+    display: none !important;
+  }
+
+  .oop-header h1 {
+    font-size: 22pt !important;
+    line-height: 1.15 !important;
+    break-after: avoid-page;
+  }
+
+  .oop-header,
+  .oop-callout,
+  .oop-concept-grid,
+  .oop-task-card,
+  .oop-footer-note {
+    break-inside: avoid-page;
+  }
+
+  .oop-section {
+    break-inside: auto;
+    padding: 7pt 0 !important;
+  }
+
+  .oop-section > h2,
+  .oop-mistake h3,
+  .oop-task-card > p:first-child {
+    break-after: avoid-page;
+  }
+
+  .oop-concept-card,
+  .oop-callout,
+  .oop-task-card,
+  .oop-output,
+  .oop-mistake,
+  .oop-self-check details {
+    background: #ffffff !important;
+    break-inside: avoid-page;
+  }
+
+  /* Print all hidden <details> content; the script opens them before printing. */
+  .oop-page details,
+  .oop-page details > *:not(summary) {
+    display: block !important;
+    visibility: visible !important;
+  }
+
+  .oop-page details > summary {
+    display: none !important;
+  }
+
+  .oop-solution {
+    margin-top: 6pt !important;
+    padding: 0 !important;
+    border: 0 !important;
+    break-inside: auto;
+  }
+
+  .oop-solution .copy-code,
+  .oop-solution pre,
+  .oop-output pre {
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+  }
+
+  .oop-solution .copy-code__content,
+  .oop-solution .copy-code__code,
+  .oop-solution pre {
+    break-inside: avoid-page;
+  }
+
+  .oop-footer-note {
+    break-inside: avoid-page;
+  }
+
+  a {
+    overflow-wrap: anywhere;
+  }
+}
+
+/*
+ * OOP PDF export: allow long sections and code examples to flow across pages.
+ * This prevents large empty areas when a complete code block does not fit
+ * in the remaining space on the current printed page.
+ */
+
+@media print {
+  /* Let sections flow, but start each numbered section on a new page. */
+  .oop-page .oop-section {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+    padding: 4pt 0 !important;
+  }
+
+  .oop-page #class-object,
+  .oop-page #state-behavior,
+  .oop-page #constructor,
+  .oop-page #attributes,
+  .oop-page #methods,
+  .oop-page #interaction,
+  .oop-page #inheritance,
+  .oop-page #composition,
+  .oop-page #design-mistakes,
+  .oop-page #practice {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+
+  /* Keep section headings with the content that follows them. */
+  .oop-page .oop-section > h2,
+  .oop-page .oop-mistake > h3,
+  .oop-page .oop-task-card > p:first-child {
+    break-after: avoid-page !important;
+    page-break-after: avoid !important;
+  }
+
+  /* Avoid splitting individual code blocks and their output. */
+  .oop-page .copy-code,
+  .oop-page .copy-code pre,
+  .oop-page .copy-code__content,
+  .oop-page .copy-code__code,
+  .oop-page .oop-output,
+  .oop-page .oop-output pre,
+  .oop-page .oop-concept-grid,
+  .oop-page .oop-comparison-table-wrap,
+  .oop-page .oop-mistake,
+  .oop-page .oop-self-check details {
+    break-inside: avoid-page !important;
+    page-break-inside: avoid !important;
+  }
+
+  .oop-page .oop-comparison-table-wrap {
+    overflow: visible !important;
+  }
+
+  /* Wrap long code lines instead of clipping them. */
+  .oop-page .copy-code pre,
+  .oop-page .oop-output pre {
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+  }
+
+  /* Reduce whitespace in section 7 and the final notes. */
+  .oop-page #practice {
+    padding-top: 2pt !important;
+    padding-bottom: 2pt !important;
+  }
+
+  .oop-page #practice .oop-task-card {
+    padding: 6pt !important;
+  }
+
+  .oop-page #practice .oop-task-card > p {
+    margin-top: 0 !important;
+    margin-bottom: 4pt !important;
+    font-size: 8.5pt !important;
+    line-height: 1.2 !important;
+  }
+
+  .oop-page .oop-self-check {
+    margin-top: 4pt !important;
+    padding-top: 3pt !important;
+    padding-bottom: 3pt !important;
+  }
+
+  .oop-page .oop-self-check > h2 {
+    margin-top: 0 !important;
+    margin-bottom: 4pt !important;
+  }
+
+  .oop-page .oop-self-check details {
+    margin: 3pt 0 !important;
+    padding: 3pt 5pt !important;
+  }
+
+  .oop-page .oop-self-check details p {
+    margin: 3pt 0 0 !important;
+    font-size: 7.5pt !important;
+    line-height: 1.2 !important;
+  }
+
+  .oop-page .oop-footer-note {
+    margin-top: 4pt !important;
+    padding-top: 4pt !important;
+    break-inside: avoid-page !important;
+    page-break-inside: avoid !important;
+  }
+
+  .oop-page .oop-footer-note p {
+    margin: 2pt 0 !important;
+    font-size: 7.5pt !important;
+    line-height: 1.2 !important;
+  }
+}
+
+
+/* Python Cookbook */
+.cookbook-page {
+  max-width: 980px;
+}
+
+.cookbook-header {
+  margin-bottom: 28px;
+}
+
+.cookbook-lead {
+  max-width: 850px;
+}
+
+.cookbook-actions {
+  flex-wrap: wrap;
+}
+
+.cookbook-intro {
+  margin: 28px 0;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.cookbook-intro h2 {
+  margin: 0 0 10px;
+  font-size: 1.25rem;
+}
+
+.cookbook-intro p:last-child {
+  margin-bottom: 0;
+}
+
+.cookbook-toc {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px 22px;
+  margin: 28px 0 36px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.cookbook-toc strong {
+  grid-column: 1 / -1;
+}
+
+.cookbook-toc a {
+  color: var(--accent);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.cookbook-toc a:hover {
+  text-decoration: underline;
+}
+
+.cookbook-recipe {
+  margin: 0 0 34px;
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  scroll-margin-top: 24px;
+}
+
+.cookbook-recipe__heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.cookbook-recipe__heading h2 {
+  margin: 0;
+}
+
+.cookbook-recipe__number {
+  display: inline-flex;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-weight: 750;
+}
+
+.cookbook-recipe section {
+  margin-top: 20px;
+}
+
+.cookbook-recipe section h3 {
+  margin-bottom: 6px;
+}
+
+.cookbook-recipe section p {
+  margin-bottom: 0;
+}
+
+.cookbook-recipe .copy-code {
+  margin-top: 10px;
+}
+
+.cookbook-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-top: 12px;
+  font-size: 0.95rem;
+}
+
+.cookbook-downloads a,
+.cookbook-related a {
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.cookbook-mistake {
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.cookbook-related {
+  margin: 20px 0 0;
+  font-size: 0.95rem;
+}
+
+.cookbook-footer {
+  margin-top: 42px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 640px) {
+  .cookbook-toc {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cookbook-recipe {
+    padding: 18px;
+  }
+
+  .cookbook-recipe__heading {
+    gap: 10px;
+  }
+
+  .cookbook-recipe__number {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media print {
+  .cookbook-actions,
+  .cookbook-toc,
+  .cookbook-downloads {
+    display: none !important;
+  }
+
+  .cookbook-recipe {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 18px;
+    padding: 14px;
+  }
+
+  .cookbook-recipe .copy-code pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+
+
+/* Highlight a Cheatsheet section opened from a related page. */
+.related-topic-origin .cheat-section:target {
+  position: relative;
+  border-radius: 12px;
+  outline: 3px solid var(--accent);
+  outline-offset: 5px;
+  animation: cookbook-topic-highlight 3.2s ease-out both;
+  scroll-margin-top: 28px;
+}
+
+.related-topic-origin .cheat-section:target::before {
+  content: "Súvisiaca téma / Related topic";
+  display: inline-flex;
+  margin: 0 0 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 0.82rem;
+  font-weight: 700;
+  animation: cookbook-topic-label 3.2s ease-out both;
+}
+
+@keyframes cookbook-topic-highlight {
+  0%, 65% { background-color: var(--accent-soft); box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 18%, transparent); }
+  100% { background-color: transparent; box-shadow: none; }
+}
+
+@keyframes cookbook-topic-label {
+  0%, 70% { opacity: 1; }
+  100% { opacity: 0.72; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .related-topic-origin .cheat-section:target,
+  .related-topic-origin .cheat-section:target::before { animation: none; }
+}
+
+
+/* Find by Task page */
+.task-finder-page {
+  max-width: var(--max-wide);
+  padding-top: 38px;
+}
+
+.task-finder-header {
+  max-width: 860px;
+  margin-bottom: 30px;
+}
+
+.task-finder-kicker {
+  margin-bottom: 12px;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.075em;
+  line-height: 1.4;
+}
+
+.task-finder-header h1 {
+  margin: 0 0 12px;
+}
+
+.task-finder-lead {
+  max-width: 760px;
+  margin-bottom: 0;
+  font-size: 1.08rem;
+}
+
+.task-finder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.task-finder-actions a {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--accent-strong);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.task-finder-actions a:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  transform: translateY(-1px);
+}
+
+.task-finder-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
+  align-items: end;
+  gap: 16px;
+  margin: 0 0 22px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.task-finder-search,
+.task-finder-category {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+}
+
+.task-finder-search > span,
+.task-finder-category > span {
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.task-finder-search input,
+.task-finder-category select {
+  width: 100%;
+  min-width: 0;
+  min-height: 43px;
+  padding: 9px 12px;
+  border: 1px solid #bdcbdc;
+  border-radius: 7px;
+  background: #ffffff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.task-finder-search input::placeholder {
+  color: var(--faint);
+}
+
+.task-finder-search input:focus-visible,
+.task-finder-category select:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 24%, transparent);
+  outline-offset: 2px;
+  border-color: var(--accent);
+}
+
+.task-finder-no-results {
+  margin: 0 0 20px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+}
+
+.task-finder-no-results[hidden],
+.task-card[hidden] {
+  display: none !important;
+}
+
+.task-finder-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 20px;
+}
+
+.task-card {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--paper);
+  box-shadow: 0 3px 12px rgba(17, 24, 39, 0.045);
+  scroll-margin-top: 24px;
+}
+
+.task-card__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.task-card__number {
+  display: inline-flex;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.task-card__category {
+  margin: 0 0 5px;
+  color: var(--accent);
+  font-size: 0.76rem;
+  font-weight: 750;
+  letter-spacing: 0.055em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.task-card__header h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.task-card__section {
+  margin: 18px 0;
+}
+
+.task-card__section h3,
+.task-card__output h3 {
+  margin: 0 0 7px;
+  color: var(--ink);
+  font-size: 0.94rem;
+  line-height: 1.35;
+}
+
+.task-card__section p {
+  margin: 0 0 9px;
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+.task-card__section p:last-child {
+  margin-bottom: 0;
+}
+
+.task-card__section .task-card__why {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 7px 7px 0;
+  background: var(--surface);
+  font-size: 0.9rem;
+}
+
+.task-card .copy-code {
+  margin-top: 10px;
+}
+
+.task-card__file-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  align-items: baseline;
+  margin: 10px 0 0;
+  font-size: 0.88rem;
+}
+
+.task-card__file-note a,
+.task-card__links a {
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.task-card__output {
+  margin: 18px 0;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+}
+
+.task-card__output pre {
+  margin: 0;
+  overflow-x: auto;
+  color: var(--ink);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.task-card__links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+}
+
+.task-card__link-group {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 7px;
+  min-width: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.task-card__link-group strong {
+  color: var(--ink);
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+
+.task-card__link-group a {
+  overflow-wrap: anywhere;
+}
+
+.task-card__link-group p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.task-card__cookbook-link {
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+@media (max-width: 820px) {
+  .task-finder-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .task-finder-tools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .task-finder-page {
+    padding-top: 28px;
+  }
+
+  .task-finder-header h1 {
+    font-size: 2.35rem;
+  }
+
+  .task-card {
+    padding: 17px;
+  }
+
+  .task-card__links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* =====================================================================
+   Unified card styling for OOP, Python Cookbook and Python Cheatsheet.
+   Content, examples, links and page interactions remain unchanged.
+   ===================================================================== */
+
+@media screen {
+  /* Shared surface language: the same soft frame used by Podľa úlohy. */
+  .oop-page,
+  .cookbook-page {
+    width: min(var(--max-wide), calc(100% - 40px));
+    max-width: none;
+  }
+
+  .oop-callout,
+  .cookbook-intro,
+  .cookbook-toc,
+  .cheat-toolbar,
+  .cheat-toc {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(17, 24, 39, 0.04);
+  }
+
+  .oop-callout,
+  .cookbook-intro,
+  .cheat-toolbar,
+  .cheat-toc {
+    background: var(--surface);
+  }
+
+  /* OOP: each learning chapter becomes a distinct, readable card. */
+  .oop-page {
+    padding-top: 42px;
+  }
+
+  .oop-header {
+    margin-bottom: 26px;
+  }
+
+  .oop-actions a,
+  .cookbook-actions a {
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 13px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--accent-strong);
+    font-size: 0.92rem;
+    font-weight: 650;
+    text-decoration: none;
+    transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+  }
+
+  .oop-actions a:hover,
+  .cookbook-actions a:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+    transform: translateY(-1px);
+  }
+
+  .oop-actions button,
+  .cookbook-actions button {
+    min-height: 38px;
+    border-radius: 8px;
+  }
+
+  .oop-callout {
+    padding: 18px 22px;
+    border-left: 4px solid var(--accent);
+  }
+
+  .oop-toc {
+    gap: 9px 10px;
+    margin: 0 0 22px;
+    padding: 13px 15px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: var(--surface);
+  }
+
+  .oop-toc a {
+    display: inline-flex;
+    min-height: 30px;
+    align-items: center;
+    padding: 5px 8px;
+    border-radius: 6px;
+    color: var(--accent-strong);
+    text-decoration: none;
+  }
+
+  .oop-toc a:hover {
+    background: var(--accent-soft);
+    text-decoration: underline;
+  }
+
+  .oop-section {
+    margin: 20px 0;
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: var(--paper);
+    box-shadow: 0 3px 12px rgba(17, 24, 39, 0.045);
+  }
+
+  .oop-section > h2 {
+    margin: 0 0 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+    font-size: 1.42rem;
+    line-height: 1.25;
+  }
+
+  .oop-section > p {
+    max-width: 900px;
+  }
+
+  .oop-concept-card {
+    border-radius: 9px;
+    background: var(--surface);
+  }
+
+  .oop-section .copy-code {
+    margin-top: 12px;
+    border-radius: 9px;
+  }
+
+  .oop-output {
+    border-radius: 9px;
+    background: var(--surface);
+  }
+
+  .oop-note {
+    padding: 10px 12px;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    background: var(--surface);
+  }
+
+  .oop-comparison-table-wrap {
+    border: 1px solid var(--line);
+    border-radius: 9px;
+  }
+
+  .oop-comparison-table th:first-child {
+    border-top-left-radius: 8px;
+  }
+
+  .oop-mistake {
+    margin: 14px 0 0;
+    padding: 15px 16px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface);
+  }
+
+  .oop-mistake + .oop-mistake {
+    margin-top: 12px;
+  }
+
+  .oop-task-card {
+    border-radius: 10px;
+    background: var(--surface);
+  }
+
+  .oop-solution,
+  .oop-self-check details {
+    border-radius: 8px;
+  }
+
+  .oop-self-check {
+    background: var(--surface);
+  }
+
+  .oop-footer-note {
+    margin-top: 26px;
+  }
+
+  /* Cookbook: preserve the single-column recipe flow, strengthen each card. */
+  .cookbook-page {
+    padding-top: 42px;
+  }
+
+  .cookbook-header {
+    margin-bottom: 26px;
+  }
+
+  .cookbook-intro {
+    border-left: 4px solid var(--accent);
+    padding: 18px 21px;
+  }
+
+  .cookbook-toc {
+    gap: 10px 22px;
+    padding: 17px 19px;
+    background: var(--paper);
+  }
+
+  .cookbook-toc a {
+    display: inline-flex;
+    min-height: 28px;
+    align-items: center;
+    padding: 4px 7px;
+    border-radius: 6px;
+  }
+
+  .cookbook-toc a:hover {
+    background: var(--accent-soft);
+    text-decoration: none;
+  }
+
+  .cookbook-recipes {
+    display: grid;
+    gap: 20px;
+  }
+
+  .cookbook-recipe {
+    margin: 0;
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: var(--paper);
+    box-shadow: 0 3px 12px rgba(17, 24, 39, 0.045);
+  }
+
+  .cookbook-recipe__heading {
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .cookbook-recipe__number {
+    border-radius: 9px;
+  }
+
+  .cookbook-recipe section {
+    margin-top: 16px;
+  }
+
+  .cookbook-recipe section h3 {
+    margin-bottom: 6px;
+    font-size: 0.94rem;
+  }
+
+  .cookbook-recipe .copy-code {
+    margin-top: 10px;
+    border-radius: 9px;
+  }
+
+  .cookbook-downloads a {
+    display: inline-flex;
+    min-height: 30px;
+    align-items: center;
+    padding: 5px 8px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--surface);
+    text-decoration: none;
+  }
+
+  .cookbook-downloads a:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .cookbook-mistake {
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+  }
+
+  .cookbook-related {
+    margin-top: 16px;
+    padding: 11px 13px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+
+  .cookbook-footer {
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: var(--surface);
+  }
+
+  /* Cheatsheet: turn each topic into a compact card, without changing its grid. */
+  .cheat-header {
+    margin-bottom: 30px;
+  }
+
+  .cheat-header__related a {
+    display: inline-flex;
+    min-height: 36px;
+    align-items: center;
+    padding: 7px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--accent-strong);
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  .cheat-header__related a:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .cheat-toolbar {
+    margin: 0 0 22px;
+    padding: 17px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .cheat-toolbar__field input,
+  .cheat-toolbar__field select {
+    border-radius: 7px;
+    background: #ffffff;
+  }
+
+  .cheat-toolbar__print {
+    border-radius: 7px;
+  }
+
+  .cheat-layout {
+    gap: 24px;
+  }
+
+  .cheat-toc {
+    top: 18px;
+    gap: 6px;
+    padding: 13px;
+    border-radius: 11px;
+    box-shadow: 0 3px 12px rgba(17, 24, 39, 0.04);
+  }
+
+  .cheat-toc a {
+    display: block;
+    padding: 7px 9px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    line-height: 1.35;
+  }
+
+  .cheat-toc a:hover {
+    border-color: var(--line);
+    background: #ffffff;
+    text-decoration: none;
+  }
+
+  .cheat-grid {
+    gap: 20px;
+    align-items: start;
+  }
+
+  .cheat-section {
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--paper);
+    box-shadow: 0 3px 12px rgba(17, 24, 39, 0.045);
+  }
+
+  .cheat-section h2 {
+    margin: 0 0 10px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--line);
+    font-size: 1.08rem;
+    line-height: 1.3;
+  }
+
+  .cheat-section p {
+    line-height: 1.5;
+  }
+
+  .cheat-section .copy-code {
+    margin-top: 11px;
+    border-radius: 9px;
+  }
+
+  .cheat-section--terms .inline-term-list li {
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--surface);
+  }
+
+  .cheat-tip {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border: 0;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    background: var(--surface);
+  }
+
+  .cheat-no-results {
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface);
+  }
+
+  /* Keep the temporary related-topic focus visible on top of the new card. */
+  .cookbook-origin .cheat-section:target {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .oop-page,
+  .cookbook-page {
+    width: min(var(--max-wide), calc(100% - 32px));
+  }
+
+  .cheat-layout {
+    gap: 18px;
+  }
+
+  .cheat-toc {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .oop-page,
+  .cookbook-page {
+    width: min(var(--max-wide), calc(100% - 24px));
+    padding-top: 30px;
+  }
+
+  .oop-section,
+  .cookbook-recipe,
+  .cheat-section {
+    padding: 16px;
+    border-radius: 10px;
+  }
+
+  .oop-section > h2 {
+    font-size: 1.25rem;
+  }
+
+  .oop-actions,
+  .cookbook-actions {
+    gap: 8px;
+  }
+
+  .cookbook-recipe__heading {
+    gap: 10px;
+  }
+
+  .cheat-grid {
+    gap: 14px;
+  }
+
+  .cheat-toolbar {
+    padding: 13px;
+  }
+}
+
+/* Best Practices / Clean Code: align its visual language with the reference pages.
+   Screen-only overrides keep the existing print/PDF layout unchanged. */
+@media screen {
+  .clean-code-page {
+    width: min(var(--max-wide), calc(100% - 40px));
+    max-width: none;
+    padding-top: 38px;
+  }
+
+  .clean-code-header {
+    max-width: 900px;
+    margin-bottom: 28px;
+  }
+
+  .clean-code-header h1 {
+    margin: 0 0 12px;
+    font-size: clamp(2.25rem, 4.6vw, 3.35rem);
+    line-height: 1.08;
+  }
+
+  .clean-code-header > p:not(.clean-code-kicker) {
+    max-width: 820px;
+    margin-bottom: 0;
+    font-size: 1.02rem;
+    line-height: 1.55;
+  }
+
+  .clean-code-kicker {
+    margin-bottom: 12px;
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 750;
+    letter-spacing: 0.075em;
+    line-height: 1.4;
+  }
+
+  .clean-code-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .clean-code-actions a,
+  .clean-code-actions button {
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 13px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--accent-strong);
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 650;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+  }
+
+  .clean-code-actions a:hover,
+  .clean-code-actions button:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+    transform: translateY(-1px);
+  }
+
+  .clean-code-section {
+    margin: 18px 0;
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: var(--paper);
+    box-shadow: 0 3px 12px rgba(17, 24, 39, 0.045);
+    scroll-margin-top: 24px;
+  }
+
+  .clean-code-section h2 {
+    margin: 0 0 12px;
+    padding-bottom: 11px;
+    border-bottom: 1px solid var(--line);
+    font-size: 1.35rem;
+    line-height: 1.25;
+  }
+
+  .clean-code-section > p {
+    max-width: 920px;
+    margin-bottom: 14px;
+    font-size: 0.96rem;
+    line-height: 1.55;
+  }
+
+  .clean-code-comparison {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+    margin-top: 15px;
+  }
+
+  .clean-code-comparison > div {
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+  }
+
+  .clean-code-comparison h3 {
+    margin: 0 0 8px;
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .clean-code-section .copy-code,
+  .clean-code-usage .copy-code {
+    min-width: 0;
+    margin-top: 10px;
+    border-radius: 9px;
+  }
+
+  .clean-code-usage {
+    margin-top: 16px;
+    padding: 15px;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: 9px;
+    background: var(--surface);
+  }
+
+  .clean-code-usage h3 {
+    margin: 0 0 7px;
+    color: var(--ink);
+    font-size: 0.98rem;
+    line-height: 1.35;
+  }
+
+  .clean-code-usage > p {
+    margin: 0 0 10px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  .clean-code-note {
+    margin: 11px 0 0;
+    padding: 10px 12px;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    background: var(--surface);
+    font-size: 0.88rem !important;
+    line-height: 1.5;
+  }
+
+  .clean-code-footnote {
+    margin: 20px 0 0;
+    padding: 15px 17px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 0.92rem !important;
+    line-height: 1.5;
+  }
+}
+
+@media screen and (max-width: 760px) {
+  .clean-code-comparison {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .clean-code-page {
+    width: min(var(--max-wide), calc(100% - 24px));
+    padding-top: 30px;
+  }
+
+  .clean-code-header h1 {
+    font-size: clamp(2rem, 9vw, 2.55rem);
+  }
+
+  .clean-code-section {
+    margin: 14px 0;
+    padding: 16px;
+    border-radius: 10px;
+  }
+
+  .clean-code-section h2 {
+    font-size: 1.2rem;
+  }
+
+  .clean-code-comparison > div,
+  .clean-code-usage {
+    padding: 12px;
+  }
+}
+
+
+/* OOP extended learning module: consistent card layout and visual diagrams. */
+.oop-page .oop-section {
+  margin: 0 0 20px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.oop-page .oop-section > h2 {
+  margin-bottom: 14px;
+}
+
+.oop-page .oop-section h3 {
+  margin-top: 20px;
+}
+
+.oop-diagram {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  margin: 20px 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.oop-diagram-node {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.oop-diagram-node strong {
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.oop-diagram-connector {
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.oop-diagram-instances {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.oop-diagram-vertical {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 520px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.oop-diagram-vertical .oop-diagram-node {
+  text-align: center;
+}
+
+.oop-mini-example {
+  margin: 16px 0 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.oop-mini-example > strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+
+.oop-mini-example p:last-child,
+.oop-mini-example ol:last-child {
+  margin-bottom: 0;
+}
+
+.oop-page .oop-section .oop-comparison-table-wrap {
+  border-radius: 9px;
+}
+
+.oop-page .oop-comparison-table th {
+  background: var(--surface-strong);
+}
+
+.oop-page .oop-mistake {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+}
+
+@media (max-width: 640px) {
+  .oop-page .oop-section {
+    padding: 17px;
+  }
+
+  .oop-diagram {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+    padding: 13px;
+  }
+
+  .oop-diagram-connector {
+    transform: none;
+  }
+
+  .oop-diagram-instances {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .oop-page .oop-comparison-table {
+    min-width: 560px;
+  }
+}
+
+@media print {
+  .oop-page .oop-section {
+    margin: 0 !important;
+    padding: 8pt !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .oop-page .oop-diagram,
+  .oop-page .oop-diagram-node,
+  .oop-page .oop-mini-example,
+  .oop-page .oop-mistake {
+    background: #ffffff !important;
+    break-inside: avoid-page !important;
+    page-break-inside: avoid !important;
+  }
+}
+
+/* OOP presentation downloads dropdown: keep primary navigation on the left
+   and group the four presentation files in one compact menu on the right. */
+@media screen {
+  .oop-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    align-items: start;
+    gap: 12px 16px;
+    width: 100%;
+  }
+
+  .oop-actions__primary {
+    display: flex;
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .oop-presentations-menu {
+    position: relative;
+    z-index: 5;
+    justify-self: end;
+  }
+
+  .oop-presentations-menu > summary {
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 8px 13px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--accent-strong);
+    font-size: 0.92rem;
+    font-weight: 700;
+    line-height: 1.35;
+    list-style: none;
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease;
+  }
+
+  .oop-presentations-menu > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .oop-presentations-menu > summary:hover,
+  .oop-presentations-menu[open] > summary {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+  }
+
+  .oop-presentations-menu > summary:focus-visible,
+  .oop-presentations-menu__panel a:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--accent) 24%, transparent);
+    outline-offset: 2px;
+  }
+
+  .oop-presentations-menu__chevron {
+    display: inline-block;
+    font-size: 0.8rem;
+    transition: transform 160ms ease;
+  }
+
+  .oop-presentations-menu[open] .oop-presentations-menu__chevron {
+    transform: rotate(180deg);
+  }
+
+  .oop-presentations-menu__panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    display: grid;
+    gap: 7px;
+    width: min(270px, calc(100vw - 32px));
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: var(--paper);
+    box-shadow: 0 10px 28px rgba(17, 24, 39, 0.14);
+  }
+
+  .oop-presentations-menu__heading {
+    margin: 0 0 3px;
+    padding: 2px 3px 7px;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+
+  .oop-presentations-menu__panel a {
+    display: flex;
+    min-height: 39px;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 9px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--accent-strong);
+    font-size: 0.9rem;
+    font-weight: 650;
+    line-height: 1.35;
+    text-decoration: none;
+  }
+
+  .oop-presentations-menu__panel a:hover {
+    border-color: var(--line);
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+  }
+
+  .oop-presentations-menu__format {
+    display: inline-flex;
+    flex: 0 0 43px;
+    min-height: 22px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    background: #e8f0fb;
+    color: var(--accent-strong);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+
+  .oop-presentations-menu__format--pdf {
+    background: #fcebea;
+    color: #a52b2b;
+  }
+}
+
+@media screen and (max-width: 760px) {
+  .oop-actions {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .oop-presentations-menu {
+    justify-self: end;
+  }
+}
+
+@media screen and (max-width: 420px) {
+  .oop-actions__primary {
+    gap: 8px;
+  }
+
+  .oop-presentations-menu__panel {
+    right: 0;
   }
 }

@@ -1,0 +1,334 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CopyCodeBlock from "../components/CopyCodeBlock.astro";
+import LocalizedText from "../components/LocalizedText.astro";
+---
+
+<BaseLayout
+  title="OOP projekt — knižničný systém"
+  titleEn="OOP Project — Library Management System"
+  description="Praktický OOP projekt: jednoduchý knižničný systém s triedami, výpožičkami a ukladaním údajov do JSON."
+  descriptionEn="A practical OOP project: a small library system with classes, loans and JSON persistence."
+>
+  <main class="page text-page oop-page">
+    <header class="oop-header">
+      <p class="clean-code-kicker"><LocalizedText sk="OOP · PRAKTICKÝ PROJEKT" en="OOP · PRACTICAL PROJECT" /></p>
+      <h1><LocalizedText sk="Knižničný systém: od tried k fungujúcej aplikácii" en="Library System: From Classes to a Working Application" /></h1>
+      <p class="oop-lead"><LocalizedText
+        sk="V tomto projekte spojíme viacero tried do jednej malej konzolovej aplikácie. Systém spravuje knihy, čitateľov a výpožičky a svoj stav ukladá do JSON súboru."
+        en="This project combines several classes into one small command-line application. The system manages books, members and loans, and stores its state in a JSON file."
+      /></p>
+      <div class="clean-code-actions oop-actions">
+        <a href="/oop/"><LocalizedText sk="← Späť na OOP teóriu" en="← Back to OOP guide" /></a>
+        <a class="oop-download" href="/downloads/oop-library-project.py" download><LocalizedText sk="Stiahnuť kompletný Python súbor" en="Download complete Python file" /></a>
+      </div>
+    </header>
+
+    <aside class="oop-callout" aria-label="Project goals">
+      <h2><LocalizedText sk="Čo aplikácia dokáže" en="What the application can do" /></h2>
+      <ul>
+        <li><LocalizedText sk="evidovať knihy a registrovať čitateľov;" en="store books and register library members;" /></li>
+        <li><LocalizedText sk="zaznamenať výpožičku a vrátenie knihy;" en="record a book loan and a book return;" /></li>
+        <li><LocalizedText sk="kontrolovať, či je kniha dostupná a či čitateľ existuje;" en="check whether a book is available and whether a member exists;" /></li>
+        <li><LocalizedText sk="ukladať a načítavať údaje z JSON súboru;" en="save and load data from a JSON file;" /></li>
+        <li><LocalizedText sk="poskytovať jednoduché textové menu na ovládanie aplikácie." en="provide a simple text menu for using the application." /></li>
+      </ul>
+    </aside>
+
+    <nav class="oop-toc" aria-label="Obsah projektu">
+      <strong><LocalizedText sk="Obsah" en="On this page" /></strong>
+      <a href="#problem">1. <LocalizedText sk="Zadanie a rozsah" en="Problem and scope" /></a>
+      <a href="#architecture">2. <LocalizedText sk="Architektúra tried" en="Class architecture" /></a>
+      <a href="#relationships">3. <LocalizedText sk="Vzťahy medzi objektmi" en="Object relationships" /></a>
+      <a href="#models">4. <LocalizedText sk="Modelové triedy" en="Model classes" /></a>
+      <a href="#library-logic">5. <LocalizedText sk="Logika knižnice" en="Library logic" /></a>
+      <a href="#storage">6. <LocalizedText sk="Ukladanie dát" en="Data persistence" /></a>
+      <a href="#interface">7. <LocalizedText sk="Konzolové menu" en="Command-line menu" /></a>
+      <a href="#run">8. <LocalizedText sk="Spustenie a overenie" en="Run and verify" /></a>
+    </nav>
+
+    <section class="oop-section" id="problem">
+      <h2>1. <LocalizedText sk="Zadanie a rozsah aplikácie" en="Problem and application scope" /></h2>
+      <p><LocalizedText sk="Malá knižnica potrebuje evidovať svoj katalóg, čitateľov a aktuálne výpožičky. Cieľom nie je vytvoriť rozsiahly informačný systém, ale ukázať, ako sa z viacerých spolupracujúcich tried skladá jedna ucelená aplikácia." en="A small library needs to keep track of its catalogue, members and current loans. The goal is not to build a large information system, but to show how several collaborating classes form one coherent application." /></p>
+      <div class="oop-comparison-table-wrap">
+        <table class="oop-comparison-table">
+          <thead><tr><th><LocalizedText sk="Požiadavka" en="Requirement" /></th><th><LocalizedText sk="Riešenie" en="Implementation" /></th></tr></thead>
+          <tbody>
+            <tr><td><LocalizedText sk="Katalóg" en="Catalogue" /></td><td><LocalizedText sk="Každá kniha má jedinečné ID, názov a autora." en="Each book has a unique ID, title and author." /></td></tr>
+            <tr><td><LocalizedText sk="Čitatelia" en="Members" /></td><td><LocalizedText sk="Čitateľ má meno a jedinečné členské ID." en="A member has a name and a unique member ID." /></td></tr>
+            <tr><td><LocalizedText sk="Výpožičky" en="Loans" /></td><td><LocalizedText sk="Jedna kniha môže mať najviac jednu aktívnu výpožičku." en="A book can have at most one active loan." /></td></tr>
+            <tr><td><LocalizedText sk="Perzistencia" en="Persistence" /></td><td><LocalizedText sk="Údaje sa ukladajú do UTF-8 JSON súboru vedľa Python skriptu." en="Data is stored in a UTF-8 JSON file next to the Python script." /></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="oop-note"><LocalizedText sk="Zámerne vynechávame používateľské účty, databázu, sieťové API, pokuty aj rezervácie. Tým zostáva príklad dostatočne malý na pochopenie celej architektúry." en="User accounts, a database, network APIs, fines and reservations are intentionally out of scope. This keeps the example small enough to understand as a whole." /></p>
+    </section>
+
+    <section class="oop-section" id="architecture">
+      <h2>2. <LocalizedText sk="Architektúra a zodpovednosti tried" en="Architecture and class responsibilities" /></h2>
+      <p><LocalizedText sk="Každá trieda má jasnú úlohu. Triedy Book, Member a Loan reprezentujú údaje domény. Library vytvára a spravuje tieto objekty a JsonLibraryStorage sa stará iba o čítanie a zápis JSON súboru." en="Each class has a clear responsibility. Book, Member and Loan represent domain data. Library creates and manages these objects, while JsonLibraryStorage is responsible only for reading and writing the JSON file." /></p>
+      <div class="oop-comparison-table-wrap">
+        <table class="oop-comparison-table">
+          <thead><tr><th><LocalizedText sk="Trieda" en="Class" /></th><th><LocalizedText sk="Zodpovednosť" en="Responsibility" /></th><th><LocalizedText sk="Príklad" en="Example" /></th></tr></thead>
+          <tbody>
+            <tr><td><code>Person</code></td><td><LocalizedText sk="Spoločné údaje a správanie osoby." en="Shared person data and behavior." /></td><td><code>name</code>, <code>display_name()</code></td></tr>
+            <tr><td><code>Member</code></td><td><LocalizedText sk="Špecializuje osobu na čitateľa knižnice." en="Specializes a person as a library member." /></td><td><code>member_id</code></td></tr>
+            <tr><td><code>Book</code></td><td><LocalizedText sk="Uchováva údaje o jednej knihe." en="Stores the details of one book." /></td><td><code>book_id</code>, <code>title</code>, <code>author</code></td></tr>
+            <tr><td><code>Loan</code></td><td><LocalizedText sk="Prepája požičanú knihu, čitateľa a dátum výpožičky." en="Connects a borrowed book, a member and the loan date." /></td><td><code>book_id</code>, <code>member_id</code></td></tr>
+            <tr><td><code>Library</code></td><td><LocalizedText sk="Spravuje katalóg, čitateľov a pravidlá výpožičiek." en="Manages the catalogue, members and loan rules." /></td><td><code>borrow_book()</code>, <code>return_book()</code></td></tr>
+            <tr><td><code>JsonLibraryStorage</code></td><td><LocalizedText sk="Načítava a ukladá stav knižnice." en="Loads and saves the library state." /></td><td><code>load()</code>, <code>save()</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="oop-section" id="relationships">
+      <h2>3. <LocalizedText sk="Vzťahy medzi objektmi" en="Relationships between objects" /></h2>
+      <h3><LocalizedText sk="Dedičnosť — is-a" en="Inheritance — is-a" /></h3>
+      <p><LocalizedText sk="Member je Person, preto dedičnosť dáva zmysel. Trieda Member preberá meno a metódu display_name() a dopĺňa členské ID. Pri prepísaní display_name() volá super(), aby zachovala správanie rodičovskej triedy." en="A Member is a Person, so inheritance is appropriate. Member inherits the name and display_name() method, then adds a member ID. Its overridden display_name() calls super() to preserve the parent behavior." /></p>
+      <div class="oop-diagram oop-diagram-vertical" role="group" aria-label="Person and Member inheritance">
+        <div class="oop-diagram-node"><strong>Person</strong><span>name</span><span>display_name()</span></div>
+        <div class="oop-diagram-connector"><span>↑ <LocalizedText sk="dedičnosť / is-a" en="inherits / is-a" /> ↑</span></div>
+        <div class="oop-diagram-node"><strong>Member</strong><span>member_id</span><span>display_name() — override</span></div>
+      </div>
+      <h3><LocalizedText sk="Kompozícia — has-a" en="Composition — has-a" /></h3>
+      <p><LocalizedText sk="Objekt Library spravuje kolekcie objektov Book, Member a Loan. Výpožička prepája knihu s čitateľom pomocou ich identifikátorov. Library tak vytvára a koordinuje spoluprácu ostatných objektov bez toho, aby všetka logika bola v jednej triede." en="A Library object creates and manages collections of Book, Member and Loan objects. A loan connects a book with a member through their identifiers. Library creates and coordinates the other objects without placing all logic in a single class." /></p>
+      <div class="oop-diagram" role="group" aria-label="Library composition">
+        <div class="oop-diagram-node"><strong>Library</strong><span>books</span><span>members</span><span>loans</span></div>
+        <div class="oop-diagram-connector"><span>◇ <LocalizedText sk="spravuje" en="manages" /> ◇</span></div>
+        <div class="oop-diagram-instances">
+          <div class="oop-diagram-node"><strong>Book</strong><span>book_id, title, author</span></div>
+          <div class="oop-diagram-node"><strong>Member</strong><span>member_id, name</span></div>
+          <div class="oop-diagram-node"><strong>Loan</strong><span>book_id, member_id, date</span></div>
+        </div>
+      </div>
+      <p class="oop-note"><LocalizedText sk="Dôležité: Library je zodpovedná za pravidlo, že jedna kniha nemôže byť požičaná dvom čitateľom súčasne. Toto pravidlo preto patrí do borrow_book(), nie do používateľského menu." en="Important: Library enforces the rule that one book cannot be borrowed by two members at the same time. This rule therefore belongs in borrow_book(), not in the command-line menu." /></p>
+    </section>
+
+    <section class="oop-section" id="models">
+      <h2>4. <LocalizedText sk="Modelové triedy" en="Model classes" /></h2>
+      <p><LocalizedText sk="Najprv definujeme osobu a čitateľa. __init__ overuje povinné údaje a super().__init__(name) opakovane využíva inicializáciu mena z rodičovskej triedy." en="First, we define a person and a library member. __init__ validates required data, and super().__init__(name) reuses the name initialization from the parent class." /></p>
+      <CopyCodeBlock code={`class Person:
+    def __init__(self, name: str) -> None:
+        if not isinstance(name, str) or not name.strip():
+            raise ValueError("Name must not be empty.")
+        self.name = name.strip()
+
+    def display_name(self) -> str:
+        return self.name
+
+
+class Member(Person):
+    def __init__(self, name: str, member_id: str) -> None:
+        super().__init__(name)
+        if not isinstance(member_id, str) or not member_id.strip():
+            raise ValueError("Member ID must not be empty.")
+        self.member_id = member_id.strip().upper()
+
+    def display_name(self) -> str:
+        return f"{super().display_name()} (ID: {self.member_id})"`} />
+      <div class="oop-mini-example">
+        <strong><LocalizedText sk="Čo tým získame?" en="What does this give us?" /></strong>
+        <p><LocalizedText sk="Každý Member má vlastnosti osoby a navyše vlastné členské ID. Úprava spoločného správania osoby sa robí na jednom mieste." en="Every Member has the properties of a person plus a member ID. Shared person behavior is maintained in one place." /></p>
+      </div>
+      <p><LocalizedText sk="Book a Loan sú jednoduché dátové objekty. Používame dataclass, aby Python automaticky vytvoril základné metódy, napríklad inicializáciu. Loan obsahuje ID namiesto priamych odkazov na objekty, čo zjednodušuje uloženie do JSON." en="Book and Loan are simple data objects. We use dataclass so Python generates basic methods such as initialization. Loan stores IDs rather than direct object references, which makes JSON persistence simpler." /></p>
+      <CopyCodeBlock code={`from dataclasses import dataclass
+
+
+@dataclass(slots=True)
+class Book:
+    book_id: str
+    title: str
+    author: str
+
+
+@dataclass(slots=True)
+class Loan:
+    book_id: str
+    member_id: str
+    borrowed_on: str`} />
+      <p class="oop-note"><LocalizedText sk="V kompletnom súbore majú Book a Loan aj validáciu údajov v __post_init__. Vďaka tomu sa nesprávne prázdne ID alebo neplatný dátum odmietnu už pri vytvorení objektu." en="In the complete file, Book and Loan also validate data in __post_init__. This rejects empty IDs and invalid dates as soon as an object is created." /></p>
+    </section>
+
+    <section class="oop-section" id="library-logic">
+      <h2>5. <LocalizedText sk="Logika knižnice a spolupráca objektov" en="Library logic and object collaboration" /></h2>
+      <p><LocalizedText sk="Library je hlavná doménová trieda. Uchováva slovníky kníh a čitateľov a slovník aktívnych výpožičiek. Kľúčom výpožičky je ID knihy, preto sa dá rýchlo skontrolovať, či je už požičaná." en="Library is the main domain class. It stores dictionaries of books and members, plus a dictionary of active loans. The book ID is the loan key, making it easy to check whether a book is already borrowed." /></p>
+      <CopyCodeBlock code={`class Library:
+    def __init__(self) -> None:
+        self.books: dict[str, Book] = {}
+        self.members: dict[str, Member] = {}
+        self.loans: dict[str, Loan] = {}
+
+    def add_book(self, book_id: str, title: str, author: str) -> Book:
+        book = Book(book_id, title, author)
+        if book.book_id in self.books:
+            raise ValueError(f"Book ID {book.book_id} already exists.")
+        self.books[book.book_id] = book
+        return book
+
+    def register_member(self, name: str, member_id: str) -> Member:
+        member = Member(name, member_id)
+        if member.member_id in self.members:
+            raise ValueError(f"Member ID {member.member_id} already exists.")
+        self.members[member.member_id] = member
+        return member`} />
+      <h3><LocalizedText sk="Výpožička a vrátenie" en="Borrowing and returning" /></h3>
+      <p><LocalizedText sk="Metóda borrow_book() kontroluje existenciu knihy aj čitateľa a dostupnosť knihy. Až po úspešnej kontrole vytvorí Loan a pridá ho do aktívnych výpožičiek. return_book() výpožičku odstráni a vráti jej záznam." en="borrow_book() checks that both the book and member exist and that the book is available. Only after these checks does it create a Loan and add it to active loans. return_book() removes the loan and returns its record." /></p>
+      <CopyCodeBlock code={`def borrow_book(self, book_id: str, member_id: str) -> Loan:
+    book_id = book_id.strip().upper()
+    member_id = member_id.strip().upper()
+
+    if book_id not in self.books:
+        raise ValueError(f"Book ID {book_id} was not found.")
+    if member_id not in self.members:
+        raise ValueError(f"Member ID {member_id} was not found.")
+    if book_id in self.loans:
+        raise ValueError(f"Book {book_id} is already borrowed.")
+
+    loan = Loan(book_id, member_id, date.today().isoformat())
+    self.loans[book_id] = loan
+    return loan
+
+
+def return_book(self, book_id: str) -> Loan:
+    book_id = book_id.strip().upper()
+    if book_id not in self.loans:
+        raise ValueError(f"Book {book_id} has no active loan.")
+    return self.loans.pop(book_id)`} />
+      <div class="oop-mini-example">
+        <strong><LocalizedText sk="Príklad spolupráce" en="Collaboration example" /></strong>
+        <p><LocalizedText sk="Používateľ zadá ID knihy a ID čitateľa. Menu odovzdá tieto hodnoty objektu Library. Library overí pravidlá, vytvorí Loan a oznámi výsledok. Menu nemusí poznať vnútornú štruktúru slovníkov." en="The user enters a book ID and a member ID. The menu passes these values to the Library object. Library checks the rules, creates a Loan and reports the result. The menu does not need to know the internal dictionary structure." /></p>
+      </div>
+      <h3><LocalizedText sk="Prevod objektov na dáta" en="Converting objects into data" /></h3>
+      <p><LocalizedText sk="Metóda to_dict() pripraví jednoduchú dátovú štruktúru zo zoznamov kníh, čitateľov a výpožičiek. Z nej sa dá vytvoriť JSON a neskôr znovu obnoviť stav aplikácie." en="to_dict() prepares a simple data structure from the lists of books, members and loans. This structure can be written to JSON and later used to restore the application state." /></p>
+      <CopyCodeBlock code={`def to_dict(self) -> dict[str, list[dict[str, str]]]:
+    return {
+        "books": [asdict(book) for book in sorted(self.books.values(), key=lambda item: item.book_id)],
+        "members": [member.to_dict() for member in sorted(self.members.values(), key=lambda item: item.member_id)],
+        "loans": [asdict(loan) for loan in self.active_loans()],
+    }`} />
+      <p class="oop-note"><LocalizedText sk="Kompletný súbor navyše obsahuje from_dict(), ktorý kontroluje štruktúru načítaných dát, duplicity a odkazy výpožičiek na existujúce knihy a čitateľov." en="The complete file also contains from_dict(), which validates the structure of loaded data, duplicate IDs and loan references to existing books and members." /></p>
+    </section>
+
+    <section class="oop-section" id="storage">
+      <h2>6. <LocalizedText sk="Ukladanie a načítavanie JSON" en="Saving and loading JSON" /></h2>
+      <p><LocalizedText sk="Ukladanie je oddelené od doménovej logiky. JsonLibraryStorage dostane cestu k súboru, načíta JSON a cez Library.from_dict() obnoví objekty. Pri ukladaní prevedie Library na slovník a zapíše ho v čitateľnom UTF-8 formáte." en="Persistence is separated from the domain logic. JsonLibraryStorage receives a file path, loads JSON and restores objects through Library.from_dict(). When saving, it converts Library into a dictionary and writes readable UTF-8 data." /></p>
+      <CopyCodeBlock code={`class JsonLibraryStorage:
+    def __init__(self, file_path: Path) -> None:
+        self.file_path = file_path
+
+    def load(self) -> Library:
+        if not self.file_path.exists():
+            return Library()
+
+        try:
+            with self.file_path.open("r", encoding="utf-8") as file:
+                data = json.load(file)
+        except json.JSONDecodeError as error:
+            raise ValueError(f"The JSON file is invalid: {error}") from error
+
+        return Library.from_dict(data)
+
+    def save(self, library: Library) -> None:
+        self.file_path.parent.mkdir(parents=True, exist_ok=True)
+        temporary_path = self.file_path.with_suffix(self.file_path.suffix + ".tmp")
+        with temporary_path.open("w", encoding="utf-8") as file:
+            json.dump(library.to_dict(), file, ensure_ascii=False, indent=2)
+            file.write("\\n")
+        temporary_path.replace(self.file_path)`} />
+      <p><LocalizedText sk="Výsledný súbor library_data.json sa vytvorí automaticky vedľa skriptu po prvej zmene alebo pri ukončení aplikácie. Pri ďalšom spustení sa údaje načítajú, takže katalóg a aktívne výpožičky zostanú zachované." en="The library_data.json file is created automatically next to the script after the first change or when the application exits. On the next run, the data is loaded so the catalogue and active loans are preserved." /></p>
+      <div class="oop-output">
+        <strong><LocalizedText sk="Zjednodušená štruktúra JSON" en="Simplified JSON structure" /></strong>
+        <pre>{`{
+  "books": [
+    {"book_id": "B001", "title": "The Hobbit", "author": "J. R. R. Tolkien"}
+  ],
+  "members": [
+    {"name": "Anna Nováková", "member_id": "M001"}
+  ],
+  "loans": [
+    {"book_id": "B001", "member_id": "M001", "borrowed_on": "YYYY-MM-DD"}
+  ]
+}`}</pre>
+      </div>
+      <p class="oop-note"><LocalizedText sk="Implementácia v stiahnutom súbore zapisuje najprv do dočasného súboru a potom ho premenuje na cieľový JSON. Tým sa znižuje riziko, že pri prerušení zápisu zostane hlavný dátový súbor napoly zapísaný." en="The downloadable implementation writes to a temporary file first and then replaces the target JSON file. This reduces the risk of leaving the main data file partially written if saving is interrupted." /></p>
+    </section>
+
+    <section class="oop-section" id="interface">
+      <h2>7. <LocalizedText sk="Konzolové menu a tok programu" en="Command-line menu and program flow" /></h2>
+      <p><LocalizedText sk="Používateľské rozhranie je zámerne jednoduché. Menu načíta voľbu a zavolá príslušnú metódu. Validácia a pravidlá zostávajú v triede Library; používateľské rozhranie iba zbiera vstupy a zobrazuje výsledok." en="The user interface is intentionally simple. The menu reads a choice and calls the appropriate method. Validation and rules stay in Library; the interface only collects input and displays the result." /></p>
+      <CopyCodeBlock code={`choice = input("Choose an option: ").strip()
+
+if choice == "2":
+    book = library.add_book(
+        input("Book ID: "),
+        input("Title: "),
+        input("Author: "),
+    )
+    print(f"Book {book.book_id} was added.")
+    save_after_change(library, storage)
+elif choice == "4":
+    book_id = input("Book ID: ")
+    member_id = input("Member ID: ")
+    loan = library.borrow_book(book_id, member_id)
+    print(f"Book {loan.book_id} was borrowed by {loan.member_id}.")
+    save_after_change(library, storage)`} />
+      <p><LocalizedText sk="Pri spustení main() vytvorí cestu k JSON súboru, načíta existujúce údaje a odovzdá objekty funkcii run_app(). Ak súbor ešte neexistuje, aplikácia začne s prázdnou knižnicou." en="When started, main() creates the JSON file path, loads existing data and passes the objects to run_app(). If the file does not exist yet, the application starts with an empty library." /></p>
+      <CopyCodeBlock code={`def main() -> None:
+    data_file = Path(__file__).with_name("library_data.json")
+    storage = JsonLibraryStorage(data_file)
+
+    try:
+        library = storage.load()
+    except (OSError, ValueError) as error:
+        print(f"Could not load library data: {error}")
+        return
+
+    print(f"Loaded {len(library.books)} book(s) and {len(library.members)} member(s).")
+    run_app(library, storage)
+
+
+if __name__ == "__main__":
+    main()`} />
+    </section>
+
+    <section class="oop-section" id="run">
+      <h2>8. <LocalizedText sk="Spustenie a overenie aplikácie" en="Running and verifying the application" /></h2>
+      <p><LocalizedText sk="Stiahni Python súbor, otvor terminál v priečinku, kde sa nachádza, a spusti ho. Vyžaduje sa Python 3.10 alebo novší. Aplikácia používa iba štandardnú knižnicu Pythonu — nie je potrebné inštalovať ďalšie balíky." en="Download the Python file, open a terminal in its folder and run it. Python 3.10 or newer is required. The application uses only the Python standard library — no additional packages need to be installed." /></p>
+      <CopyCodeBlock code={`python oop-library-project.py`} />
+      <p><LocalizedText sk="Pri prvom spustení sa zobrazí prázdny katalóg. Pridaj knihu, zaregistruj čitateľa, požičaj knihu a zobraz aktívne výpožičky. Po vrátení knihy zmizne jej aktívna výpožička a kniha bude opäť dostupná." en="On the first run, the catalogue is empty. Add a book, register a member, borrow the book and list active loans. After returning the book, its active loan disappears and the book becomes available again." /></p>
+      <div class="oop-output">
+        <strong><LocalizedText sk="Príklad priebehu práce" en="Example workflow" /></strong>
+        <pre>{`Book B001 was added.
+Changes saved.
+Member M001 was registered.
+Changes saved.
+Book B001 was borrowed by M001.
+Changes saved.
+
+ACTIVE LOANS
+The Hobbit -> Anna Nováková (ID: M001) | borrowed: YYYY-MM-DD
+
+Book B001 was returned.
+Changes saved.`}</pre>
+      </div>
+      <div class="oop-mini-example">
+        <strong><LocalizedText sk="Čo skontrolovať pri testovaní" en="What to check when testing" /></strong>
+        <ol>
+          <li><LocalizedText sk="Rovnaké ID knihy alebo čitateľa nemožno pridať dvakrát." en="The same book or member ID cannot be added twice." /></li>
+          <li><LocalizedText sk="Nemožno požičať neexistujúcu alebo už požičanú knihu." en="A missing or already borrowed book cannot be borrowed." /></li>
+          <li><LocalizedText sk="Nemožno vytvoriť výpožičku pre neexistujúceho čitateľa." en="A loan cannot be created for a member who does not exist." /></li>
+          <li><LocalizedText sk="Po opätovnom spustení zostanú uložené knihy, čitatelia aj aktívne výpožičky." en="Books, members and active loans remain available after restarting the application." /></li>
+        </ol>
+      </div>
+      <p class="oop-note"><LocalizedText sk="Dátum výpožičky sa dopĺňa automaticky podľa dňa spustenia. Údaje sú uložené v súbore library_data.json vedľa skriptu; tento súbor môžeš otvoriť aj v textovom editore." en="The loan date is filled in automatically based on the day the application is run. Data is stored in library_data.json next to the script; you can also open this file in a text editor." /></p>
+    </section>
+
+    <footer class="oop-footer-note">
+      <p><strong><LocalizedText sk="Zhrnutie návrhu" en="Design summary" /></strong></p>
+      <p><LocalizedText sk="Praktický projekt spája dedičnosť (Member je Person), kompozíciu (Library spravuje knihy, čitateľov a výpožičky), spoluprácu objektov, validáciu pravidiel a ukladanie dát do JSON. Každá trieda má obmedzenú zodpovednosť a používateľské menu neobsahuje doménové pravidlá." en="The practical project combines inheritance (Member is a Person), composition (Library manages books, members and loans), object collaboration, rule validation and JSON persistence. Each class has a focused responsibility, and the command-line menu contains no domain rules." /></p>
+      <p><a href="/downloads/oop-library-project.py" download><LocalizedText sk="Stiahnuť kompletný zdrojový súbor oop-library-project.py" en="Download the complete source file oop-library-project.py" /></a></p>
+      <p><a href="/oop/"><LocalizedText sk="← Späť na vysvetlenie OOP" en="← Back to the OOP guide" /></a></p>
+    </footer>
+  </main>
+</BaseLayout>

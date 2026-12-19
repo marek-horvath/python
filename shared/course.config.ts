@@ -27,6 +27,9 @@ export const courseConfig = {
     { label: "Cvičenia", href: "/cvicenia/" },
     { label: "Projekt", href: "/projekt/" },
     { label: "Návody", href: "/navody/" },
+    { label: "OOP", href: "/oop/" },
+    { label: "Podľa úlohy", href: "/by-task/" },
+    { label: "Cookbook", href: "/cookbook/" },
     { label: "Cheatsheet", href: "/cheatsheet/" }
   ],
   learningAreas: [
