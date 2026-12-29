@@ -159,3 +159,5 @@ Existujúce URL sa nemenia. Prepnutie jazyka zachová aktuálnu stránku, hash a
 ## Stav obsahu
 
 Skeleton existuje pre 10 týždňov predmetu. Pripravené sú prednášky 01-10, cvičenia 01-10, semestrálny projekt, návody a cheatsheet. Web má hotový dvojjazyčný režim SK/EN pre shared UI, homepage, Projekt, Návody, Cheatsheet, prednášky aj cvičenia.
+
+The Docker preview binds to localhost. Local grading and research archives are excluded from the Docker build context.

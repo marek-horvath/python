@@ -1,3 +1,4 @@
+name: python-course
 services:
   web:
     build:
@@ -5,7 +6,7 @@ services:
       dockerfile: Dockerfile
     init: true
     ports:
-      - "${APP_PORT:-4321}:4321"
+      - "127.0.0.1:${APP_PORT:-4321}:4321"
     environment:
       NODE_ENV: development
       PUBLIC_BASE_PATH: /
