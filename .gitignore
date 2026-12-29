@@ -28,6 +28,9 @@ presentations/*-commented.pptx
 
 # Local research paper and generated publication files
 /paper/
+/paper-local-archive/
+/python-rubric-assessment/
+/VPS_OTHER_APPS.md
 
 # Private book manuscript, local editorial decisions and generated author content
 /book/local/
